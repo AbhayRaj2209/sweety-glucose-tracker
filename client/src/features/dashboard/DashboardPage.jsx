@@ -1,43 +1,13 @@
 import { localToday, MAX_READINGS_PER_DAY, READING_SLOTS } from '@sweety/shared';
 import { Link } from 'react-router-dom';
-import { GlucoseValue } from '../../components/GlucoseValue.jsx';
 import { Button, Card, Icon, PageHeader, Skeleton } from '../../components/ui/index.js';
-import { firstName, formatLongDate, glucoseBand, greeting } from '../../lib/format.js';
+import { firstName, formatLongDate, greeting } from '../../lib/format.js';
 import { useAuth } from '../auth/AuthContext.jsx';
 import { useReadingDialog } from '../readings/useReadingDialog.jsx';
 import { ReportCard } from '../reports/ReportCard.jsx';
 import { MonthChart } from '../reports/ReportView.jsx';
 import { useReportSummary } from '../reports/useReports.js';
-
-const BAND_LABELS = { low: 'Low', ok: 'In range', high: 'High' };
-
-function SlotTile({ slot, reading, onAdd, onEdit }) {
-  if (!reading) {
-    return (
-      <div className="slot-tile slot-tile--empty">
-        <span className="slot-tile__label">{slot.label}</span>
-        <span className="subtle">Not logged yet</span>
-        <button type="button" className="slot-tile__add" onClick={onAdd}>
-          + Log reading
-        </button>
-      </div>
-    );
-  }
-  return (
-    <div className="slot-tile">
-      <span className="slot-tile__label">{slot.label}</span>
-      <GlucoseValue value={reading.value} className="slot-tile__value" />
-      <div className="slot-tile__footer">
-        <span className={`slot-tile__band glucose--${glucoseBand(reading.value)}`}>
-          {BAND_LABELS[glucoseBand(reading.value)]}
-        </span>
-        <Button variant="ghost" size="sm" onClick={onEdit}>
-          Edit
-        </Button>
-      </div>
-    </div>
-  );
-}
+import { SlotTile } from './SlotTile.jsx';
 
 export default function DashboardPage() {
   const { user } = useAuth();

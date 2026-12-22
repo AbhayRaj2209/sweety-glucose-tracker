@@ -53,17 +53,19 @@ export function validateReading({ date, slot, value }, { today } = {}) {
   });
 }
 
+export const validateEmail = (raw) => (EMAIL.test(String(raw ?? '').trim()) ? null : MESSAGES.EMAIL_INVALID);
+
 export function validateRegistration({ name, email, password }) {
   return collect({
     name: isBlank(name) ? MESSAGES.NAME_REQUIRED : null,
-    email: !EMAIL.test(String(email ?? '').trim()) ? MESSAGES.EMAIL_INVALID : null,
+    email: validateEmail(email),
     password: String(password ?? '').length < PASSWORD_MIN_LENGTH ? MESSAGES.PASSWORD_SHORT : null,
   });
 }
 
 export function validateLogin({ email, password }) {
   return collect({
-    email: !EMAIL.test(String(email ?? '').trim()) ? MESSAGES.EMAIL_INVALID : null,
+    email: validateEmail(email),
     password: isBlank(password) ? 'Please enter your password.' : null,
   });
 }

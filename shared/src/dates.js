@@ -40,7 +40,14 @@ export function localToday(now = new Date()) {
   return toIsoDate(now.getFullYear(), now.getMonth() + 1, now.getDate());
 }
 
-const daysInMonth = (year, month) => new Date(Date.UTC(year, month, 0)).getUTCDate();
+/** Adds (or with a negative n, subtracts) whole days: addDays('2026-03-01', -1) → '2026-02-28'. */
+export function addDays(isoDate, n) {
+  const date = new Date(`${isoDate}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + n);
+  return date.toISOString().slice(0, 10);
+}
+
+const daysInMonth =(year, month) => new Date(Date.UTC(year, month, 0)).getUTCDate();
 
 /**
  * Date ranges for the three reports, all inclusive.

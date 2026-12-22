@@ -7,7 +7,10 @@ import * as readings from './readings.repository.js';
 
 const NOT_FOUND = 'Reading not found.';
 
-const slotTaken = (slot) => conflict(MESSAGES.slotTaken(SLOT_LABELS[slot]), { slot: MESSAGES.slotTaken(SLOT_LABELS[slot]) });
+function slotTaken(slot) {
+  const message = MESSAGES.slotTaken(SLOT_LABELS[slot]);
+  return conflict(message, { slot: message });
+}
 
 /**
  * Day-level rules that need the database. The day-limit check runs first so a full day

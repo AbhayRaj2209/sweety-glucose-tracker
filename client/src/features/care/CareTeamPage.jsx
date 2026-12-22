@@ -1,4 +1,4 @@
-import { MESSAGES } from '@sweety/shared';
+import { validateEmail } from '@sweety/shared';
 import { useState } from 'react';
 import { parseApiError } from '../../api/client.js';
 import { useToast } from '../../components/Toast.jsx';
@@ -7,10 +7,10 @@ import { useForm } from '../../hooks/useForm.js';
 import { formatDate } from '../../lib/format.js';
 import { useCareTeam, useCareTeamMutations } from './useCare.js';
 
-const validateEmail = ({ email }) =>
-  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
-    ? { valid: true, errors: {} }
-    : { valid: false, errors: { email: MESSAGES.EMAIL_INVALID } };
+function validateShareForm({ email }) {
+  const error = validateEmail(email);
+  return { valid: !error, errors: error ? { email: error } : {} };
+}
 
 export default function CareTeamPage() {
   const { data, isPending } = useCareTeam();
@@ -21,7 +21,7 @@ export default function CareTeamPage() {
 
   const onSubmit = (e) => {
     e.preventDefault();
-    submit(validateEmail, async ({ email }) => {
+    submit(validateShareForm, async ({ email }) => {
       const { data: doctor } = await share.mutateAsync(email.trim());
       setValues({ email: '' });
       notify(`${doctor.name} can now see your reports`);

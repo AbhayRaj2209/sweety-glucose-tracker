@@ -10,7 +10,8 @@ export const MESSAGES = Object.freeze({
   SLOT_REQUIRED: 'Please choose a time slot.',
   SLOT_INVALID: 'Please choose a valid time slot.',
   DAY_FULL: `You can add only ${MAX_READINGS_PER_DAY} readings per day.`,
-  slotTaken: (slotLabel) => `You already have an ${slotLabel} reading for this date.`,
+  slotTaken: (slotLabel) =>
+    `You already have ${/^[aeiou]/i.test(slotLabel) ? 'an' : 'a'} ${slotLabel} reading for this date.`,
 
   NAME_REQUIRED: 'Please enter your name.',
   EMAIL_INVALID: 'Please enter a valid email address.',

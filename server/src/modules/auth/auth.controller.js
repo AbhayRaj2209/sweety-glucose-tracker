@@ -7,7 +7,7 @@ export const REFRESH_COOKIE = 'sweety_rt';
 // can't read it and it is only sent to the auth endpoints.
 const cookieOptions = {
   httpOnly: true,
-  secure: config.isProd,
+  secure: config.cookieSecure,
   sameSite: 'strict',
   path: '/api/auth',
 };

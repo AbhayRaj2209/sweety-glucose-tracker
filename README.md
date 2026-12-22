@@ -151,7 +151,7 @@ App: **http://localhost:8080** (nginx serves the client and proxies `/api` to th
 
 ## Environment variables
 
-All server variables are listed in [`server/.env.example`](server/.env.example); the client ones are in [`client/.env.example`](client/.env.example).
+Only `DATABASE_URL`, `TEST_DATABASE_URL` and `JWT_ACCESS_SECRET` are required – see [`server/.env.example`](server/.env.example). Everything else below has a default. The client needs no `.env`.
 
 | Variable | Default | Purpose |
 |---|---|---|

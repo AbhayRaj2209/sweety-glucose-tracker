@@ -1,3 +1,4 @@
+import { addDays, todayIn } from '@sweety/shared';
 import request from 'supertest';
 import { createApp } from '../src/app.js';
 import { pool } from '../src/db/pool.js';
@@ -32,9 +33,4 @@ export async function registerUser(overrides = {}) {
 }
 
 /** Date `n` days before today in Asia/Kolkata, as YYYY-MM-DD. */
-export function daysAgo(n) {
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
-  const d = new Date(`${today}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() - n);
-  return d.toISOString().slice(0, 10);
-}
+export const daysAgo = (n) => addDays(todayIn('Asia/Kolkata'), -n);

@@ -34,7 +34,7 @@ A small full-stack app where a diabetes patient records up to **4 blood glucose 
 - ✅ **Charts** – Recharts line chart of the month, one line per slot, with the 70–180 target band.
 - ✅ **Docker** – `docker-compose.yml` starts PostgreSQL, Redis, the API, the worker and the client.
 - ✅ **Frontend tests** – React Testing Library tests for the reading form.
-- ✅ **Redis cache** – report results are cached and invalidated whenever a reading changes.
+- ✅ **Redis cache** – report results are cached and invalidated whenever a reading changes (tested with an in-memory Redis).
 - ✅ **BullMQ job** – a daily job logs a reminder for patients with fewer than 4 readings that day.
 - ✅ **Doctor role** – a patient shares access with a doctor; the doctor sees read-only reports and history.
 
@@ -133,7 +133,7 @@ npm run job:reminders -w server     # or run the job once right now, no Redis ne
 ```bash
 npm test                 # everything
 npm test -w shared       # validators + date-range logic (25 tests)
-npm test -w server       # API integration tests against TEST_DATABASE_URL (29 tests)
+npm test -w server       # API integration tests incl. Redis cache, against TEST_DATABASE_URL (32 tests)
 npm test -w client       # React Testing Library – reading form (8 tests)
 ```
 The API tests **drop and recreate the schema** in `TEST_DATABASE_URL`, so point it at a throwaway database.

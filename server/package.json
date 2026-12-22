@@ -32,6 +32,7 @@
     "zod": "^3.24.1"
   },
   "devDependencies": {
+    "ioredis-mock": "^8.13.1",
     "pino-pretty": "^13.0.0",
     "supertest": "^7.0.0",
     "vitest": "^2.1.8"
